@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <title>Service Usage · Opsboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <aside class="rail" aria-label="Primary navigation">
+    <div class="brand-mark"><span class="brand-symbol">◒</span><span>Opsboard</span></div>
+    <div class="rail-label">WORKSPACE</div>
+    <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+    <a class="nav-item" href="#services"><span class="nav-icon">▦</span>Services<span class="nav-count">8</span></a>
+    <a class="nav-item" href="#anomalies"><span class="nav-icon">⚠</span>Data Anomalies<span class="nav-count" id="anomalyNavCount">…</span></a>
+    <div class="rail-bottom"><div class="avatar">AK</div><div><strong>Alex Kim</strong><small>Operations</small></div><span class="dots">···</span></div>
+  </aside>
+  <main id="overview">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><span class="live"><i></i>Data synced</span><span class="top-divider"></span><button class="icon-button" aria-label="Notifications">♧<b></b></button><div class="mini-avatar">AK</div></div></header>
+    <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>OPERATIONS BRIEFING <span class="eyebrow-date" id="rangeLabel">—</span></div><h1>Service Usage <span class="sun">✳</span></h1><p class="subhead">A clear view of how your services are doing.</p></div><button class="export-button" id="exportBtn"><span>↥</span> Export report</button></section>
+    <section class="filterbar" aria-label="Usage filters"><div class="filter-label"><span class="filter-icon">☷</span> Refine view</div><label class="filter-control"><span>Service</span><select id="serviceFilter"><option value="">All services</option></select></label><label class="filter-control date-control"><span>From</span><input id="fromFilter" type="date" /></label><span class="date-arrow">→</span><label class="filter-control date-control"><span>To</span><input id="toFilter" type="date" /></label><label class="search-control"><span>⌕</span><input id="searchFilter" type="search" placeholder="Search services…" /></label><button class="reset-button" id="resetBtn">Reset filters</button><span id="selectionStatus" class="selection-status" aria-live="polite">Showing all 8 services</span></section>
+    <section class="metrics" aria-label="Key metrics">
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">Total requests</span><span class="metric-icon violet">↗</span></div><div class="metric-value" id="requestsValue">—</div><div class="metric-foot"><span class="metric-accent violet-text" id="requestDelta">—</span><span>vs. previous 7 days</span></div><div class="sparkline" id="requestsSpark"></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">Error rate</span><span class="metric-icon coral">⌁</span></div><div class="metric-value" id="errorValue">—</div><div class="metric-foot"><span class="metric-accent" id="errorDelta">—</span><span>weighted by request volume</span></div><div class="sparkline" id="errorsSpark"></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">Total spend</span><span class="metric-icon green">$</span></div><div class="metric-value" id="costValue">—</div><div class="metric-foot"><span class="metric-accent" id="costDelta">—</span><span>vs. previous 7 days</span></div><div class="sparkline" id="costSpark"></div></article>
+    </section>
+    <section class="insight" id="insight"><div class="insight-icon">⌁</div><div class="insight-copy"><span class="insight-kicker">NEEDS A LOOK</span><strong id="insightTitle">Scanning for emerging patterns…</strong><span id="insightDetail"></span></div><span class="insight-period" id="insightPeriod"></span><button class="insight-link" id="inspectSearch">Inspect service <span>↗</span></button></section>
+    <section class="lower-grid"><article class="panel trend-panel"><div class="panel-heading"><div><div class="panel-title">Traffic & reliability</div><div class="panel-subtitle">Daily request volume and error rate</div></div><div class="legend"><span><i class="legend-line requests-line"></i>Requests</span><span><i class="legend-line errors-line"></i>Error rate</span></div></div><div class="chart-wrap" id="chart"></div></article>
+      <article class="panel service-panel" id="services"><div class="panel-heading"><div><div class="panel-title">Service health <span class="selected-service" id="healthService">All services</span></div><div class="panel-subtitle" id="serviceSub">Latest available day</div></div></div><div class="service-table"><div class="service-row table-head"><span>SERVICE</span><span>ERROR RATE</span><span>P95 LATENCY</span></div><div id="serviceRows"></div></div><div class="service-foot"><span class="health-dot"></span><span id="healthStatus">All services reporting</span><span>·</span><span id="serviceCount">8 services</span></div></article></section>
+    <section class="panel anomaly-panel" id="anomalies"><div class="anomaly-heading"><div><div class="panel-title">Data anomalies <span class="anomaly-count" id="anomalyCount">0 flagged</span></div><div class="panel-subtitle">Excluded or incomplete source rows, with a daily count trend</div></div><label class="anomaly-filter"><span>Service</span><select id="anomalyService"><option value="">All services</option></select></label></div><div class="anomaly-trend" id="anomalyTrend"></div><div class="anomaly-table-wrap"><table class="anomaly-table"><thead><tr><th>Date</th><th>Service</th><th>Issue</th><th>Region</th><th>Requests</th><th>Errors</th><th>P95 latency</th><th>Cost</th></tr></thead><tbody id="anomalyRows"></tbody></table></div></section>
+    <footer class="page-footer"><span>Numbers are aggregated from daily service usage records.</span><span>Last 30 days <i>·</i> Oct 01 – Oct 30, 2026</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
